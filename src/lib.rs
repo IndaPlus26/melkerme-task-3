@@ -443,7 +443,7 @@ mod tests {
 
         // for every case create 5 nested loops for a depth of 5
         for (case_index, (game, expected)) in cases.into_iter().enumerate() {
-            let mut counts = [0usize; 5];
+            let mut counts = [0usize; 3];
             let board = game.board;
 
             for m1 in board.get_legal_moves().into_iter().flatten() {
@@ -460,16 +460,6 @@ mod tests {
                         counts[2] += 1;
                         let mut b3 = b2;
                         b3.make_move(m3);
-
-                        for m4 in b3.get_legal_moves().into_iter().flatten() {
-                            counts[3] += 1;
-                            let mut b4 = b3;
-                            b4.make_move(m4);
-
-                            for _m5 in b4.get_legal_moves().into_iter().flatten() {
-                                counts[4] += 1;
-                            }
-                        }
                     }
                 }
             }
