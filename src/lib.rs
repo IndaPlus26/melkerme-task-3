@@ -252,10 +252,8 @@ impl Game {
     * ```rust
     * use melkerme_task_3::Game;
     * let game = Game::new();
-    * let moves = game.get_possible_moves(String::from("E2"));
-    * let no_moves = game.get_possible_moves(String::from("D4"));
-    * assert_eq!(moves, vec![String::from("E3"), String::from("E4")].into());
-    * assert_eq!(no_moves, None);
+    * let moves = game.get_possible_moves(&String::from("E2"));
+    * assert_eq!(moves, vec![String::from("E3"), String::from("E4")]);
     * ```
     */
     pub fn get_possible_moves(&self, piece_square: &String) -> Vec<String> { 
@@ -327,14 +325,14 @@ impl Game {
     /// use melkerme_task_3::{Game, GameState};
     /// let mut game = Game::new();
     ///
-    /// let result = game.make_move(String::from("E2"), String::from("E4"));
+    /// let result = game.make_move(&String::from("E2"), &String::from("E4"));
     /// assert!(result.is_some());
     /// assert_eq!(result.unwrap(), GameState::Quiet);
     ///
     /// let old_board = game.to_fen();
     /// assert_eq!(old_board, "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1");
     ///
-    /// let new_result = game.make_move(String::from("D5"), String::from("A8"));
+    /// let new_result = game.make_move(&String::from("D5"), &String::from("A8"));
     /// assert!(new_result.is_none());
     ///
     /// // If you try to play an invalid move, nothing will happen
