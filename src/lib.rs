@@ -188,7 +188,7 @@ impl Game {
     }
 
     /// Get the color whose turn it is
-    pub fn get_turn_color(&self) -> Color {
+    pub fn get_turn(&self) -> Color {
         if self.board.current_color_turn == piece::WHITE {
             Color::White
         } else {
@@ -258,29 +258,29 @@ impl Game {
     * assert_eq!(no_moves, None);
     * ```
     */
-    pub fn get_possible_moves(&self, piece_square: String) -> Option<Vec<String>> { 
+    pub fn get_possible_moves(&self, piece_square: &String) -> Vec<String> { 
         let piece_file = match piece_square.chars().nth(0) {
             Some(file) => {
                 if file < 'A' || file > 'H' {
-                    return None;
+                    return Vec::new();
                 }
                 file as usize - 'A' as usize
             }
-            None => return None,
+            None => return Vec::new(),
         };
         let piece_rank = match piece_square.chars().nth(1) {
             Some(rank) => {
                 if rank < '1' || rank > '8' {
-                    return None;
+                    return Vec::new();
                 }
                 7 - (rank as usize - '1' as usize)
             }
-            None => return None,
+            None => return Vec::new(),
         };
 
         let legal_moves = match self.board.get_legal_moves() {
             Some(moves) => moves,
-            None => return None,
+            None => return Vec::new(),
         };
 
         let possible_moves = legal_moves
@@ -290,10 +290,10 @@ impl Game {
             .collect::<Vec<String>>();
 
         if possible_moves.len() < 1 {
-            return None;
+            return Vec::new();
         }
 
-        return Some(possible_moves);
+        return possible_moves;
     }
 
     pub fn is_promotion_move(&mut self, from: String, to: String) -> bool {
@@ -341,7 +341,7 @@ impl Game {
     /// let new_board = game.to_fen();
     /// assert_eq!(old_board, new_board);
     /// ```
-    pub fn make_move(&mut self, from: String, to: String) -> Option<GameState> {
+    pub fn make_move(&mut self, from: &String, to: &String) -> Option<GameState> {
         let from_index = Board::from_square_to_index(&from);
         let to_index = Board::from_square_to_index(&to);
 
